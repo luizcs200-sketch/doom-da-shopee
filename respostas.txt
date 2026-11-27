@@ -1,0 +1,123 @@
+GABARITO DO QUIZ - 40 perguntas
+==================================================
+
+1. [Astronomia] Qual planeta fica mais perto do Sol?
+   Resposta: Mercúrio
+
+2. [Astronomia] Qual é o maior planeta do Sistema Solar?
+   Resposta: Júpiter
+
+3. [Matemática] Quantos lados tem um icoságono regular?
+   Resposta: 20
+
+4. [Matemática] Quanto é 12 x 12?
+   Resposta: 144
+
+5. [Matemática] Quanto vale a raiz quadrada de 625?
+   Resposta: 25
+
+6. [Matemática] Qual número romano representa 500?
+   Resposta: D
+
+7. [Matemática] O teorema de Pitágoras se aplica a qual tipo de triângulo?
+   Resposta: Triângulo retângulo
+
+8. [Matemática] Quanto é 7 x 8?
+   Resposta: 56
+
+9. [Matemática] Qual é o menor número primo?
+   Resposta: 2
+
+10. [Matemática] Quanto é 2 elevado a 10?
+   Resposta: 1024
+
+11. [Literatura] Quem escreveu "Dom Casmurro"?
+   Resposta: Machado de Assis
+
+12. [Literatura] Qual autor criou o detetive Sherlock Holmes?
+   Resposta: Arthur Conan Doyle
+
+13. [Literatura] Quem escreveu "Os Lusíadas"?
+   Resposta: Luís de Camões
+
+14. [Química] Qual elemento químico tem o símbolo Fe?
+   Resposta: Ferro
+
+15. [Química] Qual é o símbolo químico do ouro?
+   Resposta: Au
+
+16. [Geografia] Qual é o maior oceano da Terra?
+   Resposta: Pacífico
+
+17. [Geografia] Qual país tem o maior número de fusos horários, contando seus territórios?
+   Resposta: França
+
+18. [Geografia] Qual é a capital da Austrália?
+   Resposta: Camberra
+
+19. [Geografia] Qual é o rio mais extenso do Brasil?
+   Resposta: Amazonas
+
+20. [Geografia] Quantos estados tem o Brasil, sem contar o Distrito Federal?
+   Resposta: 26
+
+21. [Geografia] Qual é o maior deserto quente do mundo?
+   Resposta: Saara
+
+22. [História] Em que ano o ser humano pisou na Lua pela primeira vez?
+   Resposta: 1969
+
+23. [História] Qual era a capital do Brasil imediatamente antes de Brasília?
+   Resposta: Rio de Janeiro
+
+24. [História] Em que ano começou a Primeira Guerra Mundial?
+   Resposta: 1914
+
+25. [História] Quem proclamou a Independência do Brasil, em 1822?
+   Resposta: Dom Pedro I
+
+26. [Biologia] Qual organela é responsável por produzir energia (ATP) na célula?
+   Resposta: Mitocôndria
+
+27. [Biologia] Qual gás é consumido na respiração celular aeróbica?
+   Resposta: Oxigênio
+
+28. [Biologia] Quantos ossos tem o corpo de um adulto?
+   Resposta: 206
+
+29. [Biologia] Qual destes animais é um mamífero?
+   Resposta: Golfinho
+
+30. [Biologia] Qual é o maior órgão do corpo humano?
+   Resposta: Pele
+
+31. [Física] Qual unidade mede a resistência elétrica?
+   Resposta: Ohm
+
+32. [Física] Qual é a unidade de força no Sistema Internacional?
+   Resposta: Newton
+
+33. [Física] Quem desenvolveu a teoria da relatividade?
+   Resposta: Albert Einstein
+
+34. [Ciências] Em qual camada da atmosfera fica a camada de ozônio?
+   Resposta: Estratosfera
+
+35. [Ciências] Qual é o ponto de ebulição da água ao nível do mar?
+   Resposta: 100 °C
+
+36. [Arte] Quem pintou a Mona Lisa?
+   Resposta: Leonardo da Vinci
+
+37. [Esportes] Em que ano o Brasil foi campeão da Copa do Mundo pela primeira vez?
+   Resposta: 1958
+
+38. [Tecnologia] Em qual linguagem o kernel do Linux é escrito majoritariamente?
+   Resposta: C
+
+39. [Tecnologia] Qual linguagem é usada para estilizar páginas web?
+   Resposta: CSS
+
+40. [Tecnologia] O que significa a sigla HTML?
+   Resposta: HyperText Markup Language
+
