@@ -28,27 +28,7 @@ let bob = 0, P = [];
 let px, py, pa, hp, mhp, ammo, kills, total, state, en = [], items = [], zb = new Float32Array(W), flash = 0, hurt = 0, recoil = 0, keys = {}, cd = 0, wave, lives, wt = 0, wep = 0, fire = false;
 const QUIZ_SIZE = 10;
 const QUIZ_PASS_SCORE = QUIZ_SIZE / 2;
-let quizIndex = 0, quizCorrect = 0, quizWrong = 0, quizQuestions = [];
-const QUESTIONS = [
-    { q: 'Qual planeta fica mais perto do Sol?', a: 'Mercurio', o: ['Venus', 'Marte', 'Terra'] },
-    { q: 'Quantos lados tem um icosagono regular?', a: '20', o: ['18', '12', '24'] },
-    { q: 'Quem escreveu "Dom Casmurro"?', a: 'Machado de Assis', o: ['Jose de Alencar', 'Clarice Lispector', 'Carlos Drummond'] },
-    { q: 'Qual elemento tem simbolo Fe?', a: 'Ferro', o: ['Fluor', 'Prata', 'Fermio'] },
-    { q: 'Qual e o maior oceano da Terra?', a: 'Pacifico', o: ['Atlantico', 'Indico', 'Artico'] },
-    { q: 'Em que ano o homem pisou pela primeira vez na Lua?', a: '1969', o: ['1959', '1975', '1981'] },
-    { q: 'Qual destas estruturas libera energia na celula?', a: 'Mitocondria', o: ['Nucleo', 'Lisossomo', 'Ribossomo'] },
-    { q: 'Qual foi a capital do Brasil antes de Braslia?', a: 'Rio de Janeiro', o: ['Sao Paulo', 'Salvador', 'Belo Horizonte'] },
-    { q: 'Qual resultado de 12 x 12?', a: '144', o: ['124', '136', '154'] },
-    { q: 'Qual autor criou Sherlock Holmes?', a: 'Arthur Conan Doyle', o: ['Agatha Christie', 'Edgar Allan Poe', 'Jules Verne'] },
-    { q: 'A raiz quadrada de 625 equivale a...', a: '25', o: ['15', '35', '45'] },
-    { q: 'Qual camada atmosferica contem a maioria dos raios UV absorvidos pelo ozonio?', a: 'Estratosfera', o: ['Troposfera', 'Mesosfera', 'Exosfera'] },
-    { q: 'Na fisica, qual unidade mede a resistencia eletrica?', a: 'Ohm', o: ['Volt', 'Ampere', 'Tesla'] },
-    { q: 'Qual numero romano representa 500?', a: 'D', o: ['C', 'M', 'L'] },
-    { q: 'Qual e a linguagem oficial da maioria dos sistemas operacionais Linux?', a: 'Nao possui uma unica lingua', o: ['C', 'Java', 'Python'] },
-    { q: 'Qual pais possui o maior numero de fusos horarios?', a: 'Franca', o: ['Russia', 'Estados Unidos', 'Australia'] },
-    { q: 'Qual gas participa diretamente da respiracao celular aerobica?', a: 'Oxigenio', o: ['Nitrogenio', 'Helio', 'Dioxido de carbono'] },
-    { q: 'O teorema de Pitagoras se aplica a qual tipo de triangulo?', a: 'Triangulo retangulo', o: ['Triangulo equilatero', 'Triangulo obtusangulo', 'Qualquer poligono'] }
-];
+let quizIndex = 0, quizCorrect = 0, quizWrong = 0, quizQuestions = [], quizEscaped = false, quizAnswered = false, quizMissed = [];
 const WP = [{ n: 'PISTOLA', c: 1, cd: 14, u: 1 }, { n: 'SHOTGUN', c: 2, cd: 34, u: 3 }];
 function free() { for (let i = 0; i < 99; i++) { const x = 1 + Math.random() * 14, y = 1 + Math.random() * 14; if (!wall(x, y) && Math.hypot(x - px, y - py) > 5) return [x, y] } return [8.5, 8.5] }
 function spawn(boss) { const p = free(), h = boss ? 60 + wave * 6 : 4 + Math.floor(wave * .6); return { x: p[0], y: p[1], hp: h, mx: h, t: 0, big: boss ? 1.8 : 1, boss, v: boss ? .014 : .014 + wave * .0005, rt: 100 } }
@@ -83,48 +63,90 @@ function startQuiz(escaped = false) {
     quizIndex = 0;
     quizCorrect = 0;
     quizWrong = 0;
-    quizQuestions = shuffle([...QUESTIONS]).slice(0, QUIZ_SIZE).map(question => {
-        const options = shuffle([question.a, ...question.o]);
-        return { q: question.q, options, correct: question.a };
-    });
+    quizMissed = [];
+    quizEscaped = escaped;
+    quizQuestions = shuffle([...QUESTIONS]).slice(0, QUIZ_SIZE).map(question => ({
+        c: question.c,
+        q: question.q,
+        options: shuffle([question.a, ...question.o]),
+        correct: question.a
+    }));
     ov.style.display = 'flex';
-    renderQuiz(escaped);
+    renderQuiz();
 }
-function renderQuiz(escaped) {
-    const intro = escaped ? '<p class="quiz-status">Você sobreviveu a 15 ondas! Próxima rodada liberada.</p>' : '';
-    if (quizIndex >= QUIZ_SIZE) {
-        ov.innerHTML = '<div class="quiz-card">' +
-            '<h1>RESULTADO</h1>' +
-            '<p>Acertos: <b>' + quizCorrect + '</b> · Erros: <b>' + quizWrong + '</b></p>' +
-            (quizWrong >= QUIZ_PASS_SCORE
-                ? '<p class="quiz-status">Metade ou mais das respostas estava errada.</p><p><b>Entre no Doom e sobreviva a 15 ondas.</b></p><button class="doom-button" id="startDoom"># ABRIR DOOM</button>'
-                : '<p class="quiz-status">Voce passou desta rodada.</p><button class="doom-button" id="newQuiz"># NOVO QUIZ ALEATORIO</button>') +
-            '</div>';
-        if (quizWrong >= QUIZ_PASS_SCORE) document.getElementById('startDoom').onclick = startDoom;
-        else document.getElementById('newQuiz').onclick = () => startQuiz(false);
-        return;
-    }
+function renderQuiz() {
+    quizAnswered = false;
+    if (quizIndex >= QUIZ_SIZE) { renderResult(); return; }
     const question = quizQuestions[quizIndex];
+    const intro = quizEscaped && quizIndex === 0 ? '<p class="quiz-status">Você sobreviveu a 15 ondas! Próxima rodada liberada.</p>' : '';
+    const progress = Math.round(quizIndex / QUIZ_SIZE * 100);
     ov.innerHTML = '<div class="quiz-card">' +
-        '<h1>QUIZ DISFARCADO</h1>' + intro +
-        '<p class="quiz-status">Pergunta ' + (quizIndex + 1) + '/' + QUIZ_SIZE + ' · Acertos ' + quizCorrect + ' · Erros ' + quizWrong + '</p>' +
+        '<h1>QUIZ DISFARÇADO</h1>' + intro +
+        '<div class="quiz-bar"><div class="quiz-bar-fill" style="width:' + progress + '%"></div></div>' +
+        '<p class="quiz-status">Pergunta ' + (quizIndex + 1) + '/' + QUIZ_SIZE + ' · ' + question.c + ' · Acertos ' + quizCorrect + ' · Erros ' + quizWrong + '/' + QUIZ_PASS_SCORE + '</p>' +
         '<p class="quiz-question">' + question.q + '</p>' +
         '<div class="quiz-options">' +
         question.options.map((option, i) => '<button class="quiz-option" data-answer="' + i + '"># ' + (i + 1) + ' · ' + option + '</button>').join('') +
-        '</div></div>';
+        '</div>' +
+        '<p class="quiz-feedback" id="quizFeedback"></p>' +
+        '<button class="doom-button" id="quizNext" hidden></button>' +
+        '<p class="quiz-hint">Dica: use as teclas 1 a 4 para responder e Enter para avançar.</p>' +
+        '</div>';
     ov.querySelectorAll('.quiz-option').forEach(button => button.addEventListener('click', () => answerQuiz(Number(button.dataset.answer))));
 }
 function answerQuiz(optionIndex) {
+    if (quizAnswered) return;
+    quizAnswered = true;
     const question = quizQuestions[quizIndex];
-    if (question.options[optionIndex] === question.correct) quizCorrect++; else quizWrong++;
-    quizIndex++;
-    beep(question.options[optionIndex] === question.correct ? 560 : 110, .12, .08);
-    if (quizWrong >= 5) {
-        startDoom();
-        return;
+    const right = question.options[optionIndex] === question.correct;
+    if (right) quizCorrect++;
+    else {
+        quizWrong++;
+        quizMissed.push({ q: question.q, chosen: question.options[optionIndex], correct: question.correct });
     }
-    renderQuiz(false);
+    beep(right ? 560 : 110, .12, .08);
+    // mostra qual era a certa (verde) e qual foi a errada escolhida (vermelha)
+    ov.querySelectorAll('.quiz-option').forEach((button, i) => {
+        button.disabled = true;
+        if (question.options[i] === question.correct) button.classList.add('correct');
+        else if (i === optionIndex) button.classList.add('wrong');
+    });
+    const feedback = document.getElementById('quizFeedback');
+    feedback.textContent = right ? '✔ Resposta certa!' : '✘ Errou! A certa era: ' + question.correct;
+    feedback.className = 'quiz-feedback ' + (right ? 'ok' : 'bad');
+    const next = document.getElementById('quizNext');
+    next.textContent = quizWrong >= QUIZ_PASS_SCORE ? '# ABRIR DOOM' : quizIndex + 1 >= QUIZ_SIZE ? '# VER RESULTADO' : '# PRÓXIMA →';
+    next.hidden = false;
+    next.onclick = () => {
+        quizIndex++;
+        if (quizWrong >= QUIZ_PASS_SCORE) startDoom(); else renderQuiz();
+    };
 }
+function renderResult() {
+    const nota = quizCorrect === QUIZ_SIZE ? 'Perfeito! Nenhum erro.' : quizCorrect >= 8 ? 'Mandou muito bem!' : 'Você passou, mas dá para melhorar.';
+    const review = quizMissed.length
+        ? '<div class="quiz-review"><p class="quiz-status">Revisão dos erros:</p>' +
+          quizMissed.map(m => '<p>✘ ' + m.q + '<br>Você marcou: ' + m.chosen + ' · <b>Certa: ' + m.correct + '</b></p>').join('') + '</div>'
+        : '';
+    ov.innerHTML = '<div class="quiz-card">' +
+        '<h1>RESULTADO</h1>' +
+        '<p>Acertos: <b>' + quizCorrect + '</b> · Erros: <b>' + quizWrong + '</b></p>' +
+        '<p class="quiz-status">' + nota + '</p>' + review +
+        '<button class="doom-button" id="newQuiz"># NOVO QUIZ ALEATÓRIO</button></div>';
+    document.getElementById('newQuiz').onclick = () => startQuiz(false);
+}
+// atalhos de teclado do quiz
+addEventListener('keydown', e => {
+    if (state !== 'quiz') return;
+    const n = Number(e.key);
+    if (!quizAnswered && n >= 1 && n <= 4) {
+        const button = ov.querySelector('[data-answer="' + (n - 1) + '"]');
+        if (button) button.click();
+    } else if (e.key === 'Enter') {
+        const button = document.getElementById('quizNext') || document.getElementById('newQuiz');
+        if (button && !button.hidden) { e.preventDefault(); button.click(); }
+    }
+});
 function startDoom() {
     ov.style.display = 'none';
     reset();
