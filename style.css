@@ -121,3 +121,61 @@ canvas {
         grid-template-columns: 1fr
     }
 }
+
+.quiz-option:disabled {
+    cursor: default
+}
+
+.quiz-option.correct {
+    border-color: #5fe05f;
+    background: #1d5a1d
+}
+
+.quiz-option.wrong {
+    border-color: #ff5a5a;
+    background: #6a1414
+}
+
+.quiz-bar {
+    height: 8px;
+    margin: .6rem auto;
+    max-width: 700px;
+    background: #2a0f0b;
+    border: 1px solid #7d241c
+}
+
+.quiz-bar-fill {
+    height: 100%;
+    background: var(--ac);
+    transition: width .3s
+}
+
+.quiz-feedback {
+    min-height: 1.4em;
+    margin: .7rem 0 .4rem;
+    font-weight: bold;
+    font-size: clamp(.8rem, 2.2vw, 1.1rem)
+}
+
+.quiz-feedback.ok {
+    color: #7dff7d
+}
+
+.quiz-feedback.bad {
+    color: #ff8a80
+}
+
+.quiz-hint {
+    opacity: .6;
+    font-size: clamp(.6rem, 1.6vw, .8rem)
+}
+
+.quiz-review {
+    text-align: left;
+    max-width: 700px;
+    margin: .6rem auto;
+    max-height: 30vh;
+    overflow: auto;
+    font-size: clamp(.7rem, 1.8vw, .9rem)
+}
+
